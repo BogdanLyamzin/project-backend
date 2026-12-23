@@ -3,6 +3,7 @@ import cors from "cors";
 import PinoHttp from "pino-http";
 import {readFile} from "node:fs/promises";
 import {resolve} from "node:path";
+import "dotenv/config";
 
 const contactsPath = resolve("src", "data", "contacts.json");
 
@@ -82,7 +83,7 @@ app.use((error, req, res, next)=> {
     message: error.message
   })
 })
-
+console.log(process.env.NODE_ENV)
 const port = Number(process.env.PORT) || 3030;
 
 app.listen(port, ()=> console.log(`Server running on port ${port}`));
